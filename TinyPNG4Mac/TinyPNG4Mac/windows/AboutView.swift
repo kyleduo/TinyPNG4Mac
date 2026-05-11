@@ -26,7 +26,7 @@ struct AboutView: View {
             }
             .frame(maxHeight: .infinity)
 
-            Text("Made by [@kyleduo](https://github.com/kyleduo)  ❤︎  Open-sourced on [Github](https://github.com/kyleduo/TinyPNG4Mac)")
+            Text("Open-sourced on [Github](https://github.com/dlzfly/TinyPNG4Mac)")
                 .font(.system(size: 12))
                 .foregroundStyle(Color("textSecondaryAbout"))
                 .padding(.bottom, 12)

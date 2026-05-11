@@ -11,7 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		6CCB4BA52CE7AAB100DAB8A2 /* TinyPNG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TinyPNG.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6CCB4BA52CE7AAB100DAB8A2 /* TinyPNG.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TinyPNG.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -81,7 +81,7 @@
 			fileSystemSynchronizedGroups = (
 				6CCB4BA72CE7AAB100DAB8A2 /* TinyPNG4Mac */,
 			);
-			name = "TinyPNG";
+			name = TinyPNG;
 			packageProductDependencies = (
 				6C1F98FD2CF3082800BF6501 /* Alamofire */,
 			);
@@ -280,14 +280,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_ASSET_PATHS = "\"TinyPNG4Mac/Preview Content\"";
-				DEVELOPMENT_TEAM = C64USTWB3L;
+				DEVELOPMENT_TEAM = 2584462WX5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TinyPNG4Mac/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "TinyPNG";
+				INFOPLIST_KEY_CFBundleDisplayName = TinyPNG;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -295,8 +295,8 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13;
-				MARKETING_VERSION = 2.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kyleduo.app.TinyPNG4Mac;
+				MARKETING_VERSION = 2.2.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dz.app.TinyPNG4Mac;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -316,14 +316,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_ASSET_PATHS = "\"TinyPNG4Mac/Preview Content\"";
-				DEVELOPMENT_TEAM = C64USTWB3L;
+				DEVELOPMENT_TEAM = 2584462WX5;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TinyPNG4Mac/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "TinyPNG";
+				INFOPLIST_KEY_CFBundleDisplayName = TinyPNG;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -331,9 +331,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13;
-				MARKETING_VERSION = 2.1.0;
+				MARKETING_VERSION = 2.2.1;
 				ONLY_ACTIVE_ARCH = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kyleduo.app.TinyPNG4Mac;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dz.app.TinyPNG4Mac;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;

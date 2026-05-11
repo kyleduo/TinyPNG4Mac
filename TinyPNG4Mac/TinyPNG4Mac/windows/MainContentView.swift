@@ -31,53 +31,30 @@ struct MainContentView: View {
                 .background(Color("mainViewBackground"))
 
             VStack(spacing: 0) {
-                Text("Tiny Image")
+                Text("TinyPNG")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Color("textMainTitle"))
                     .frame(height: 28)
 
                 if vm.tasks.isEmpty {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(style: StrokeStyle(
-                                lineWidth: 2,
-                                dash: [6, 3]
-                            ))
-                            .foregroundColor(Color.white.opacity(0.1))
-                            .padding()
-
-                        VStack(spacing: 12) {
-                            Image(systemName: "photo.on.rectangle.angled")
-                                .resizable()
-                                .scaledToFit()
-                                .foregroundStyle(Color("textCaption"))
-                                .frame(width: 60, height: 60)
-                                .padding(.bottom, 12)
-
-                            Text("Drop images or folders here!")
-                                .font(.system(size: 15, weight: .bold))
-                                .foregroundStyle(Color("textBody"))
-
-                            Text("Supports WebP, PNG, and JPEG images.")
-                                .font(.system(size: 10))
-                                .foregroundStyle(Color("textSecondary"))
-                        }
-                    }
-                    .frame(idealWidth: 360, maxWidth: .infinity, idealHeight: 360, maxHeight: .infinity)
+                    EmptyStateView()
+                        .frame(idealWidth: 360, maxWidth: .infinity, idealHeight: 360, maxHeight: .infinity)
+                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                        .animation(.easeInOut(duration: 0.4), value: vm.tasks.isEmpty)
                 } else {
-                    List {
-                        ForEach(vm.tasks.indices, id: \.self) { index in
-                            TaskRowView(vm: vm, task: $vm.tasks[index], last: index == vm.tasks.count - 1)
-                                .listRowBackground(Color.clear)
-                                .listRowSeparator(.hidden)
-                                .listRowInsets(EdgeInsets())
+                    ScrollView {
+                        LazyVStack(spacing: 0) {
+                            ForEach(vm.tasks.indices, id: \.self) { index in
+                                TaskRowView(vm: vm, task: $vm.tasks[index], last: index == vm.tasks.count - 1)
+                                    .transition(.asymmetric(
+                                        insertion: .scale(scale: 0.8).combined(with: .opacity),
+                                        removal: .scale(scale: 0.8).combined(with: .opacity)
+                                    ))
+                            }
                         }
+                        .animation(.easeInOut(duration: 0.3), value: vm.tasks.count)
                     }
-                    .clipped()
                     .frame(maxWidth: appContext.maxSize.width)
-                    .scrollContentBackground(.hidden)
-                    .listStyle(PlainListStyle())
-                    .environment(\.defaultMinListRowHeight, 0)
                 }
 
                 HorizontalDivider()
@@ -85,10 +62,29 @@ struct MainContentView: View {
                     .padding(.top, 2)
 
                 HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        KeyValueLabel(key: "Total:", value: "\(vm.tasks.count) tasks, \(vm.totalOriginSize.formatBytes())")
-
-                        KeyValueLabel(key: "Completed:", value: "\(vm.completedTaskCount) tasks, \(vm.totalFinalSize.formatBytes())")
+                    VStack(alignment: .leading, spacing: 4) {
+                        StatisticsRow(
+                            icon: "doc.text.fill",
+                            label: "全部:",
+                            value: "\(vm.tasks.count) 任务, \(vm.totalOriginSize.formatBytes())",
+                            color: Color("textSecondary")
+                        )
+                        
+                        StatisticsRow(
+                            icon: "checkmark.circle.fill",
+                            label: "已完成:",
+                            value: "\(vm.completedTaskCount) 任务, \(vm.totalFinalSize.formatBytes())",
+                            color: Color("textGreen")
+                        )
+                        
+                        if vm.failedTaskCount > 0 {
+                            StatisticsRow(
+                                icon: "xmark.circle.fill",
+                                label: "失败:",
+                                value: "\(vm.failedTaskCount) 任务",
+                                color: Color("textRed")
+                            )
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -363,6 +359,33 @@ struct KeyValueLabel: View {
                 .font(.system(size: 12))
                 .foregroundStyle(Color("textSecondary"))
         }
+    }
+}
+
+struct StatisticsRow: View {
+    let icon: String
+    let label: String
+    let value: String
+    let color: Color
+    
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(color)
+                .frame(width: 12)
+            
+            Text(label)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Color("textCaption"))
+            
+            Text(value)
+                .font(.system(size: 12))
+                .foregroundStyle(Color("textSecondary"))
+                .lineLimit(1)
+        }
+        .transition(.opacity.combined(with: .move(edge: .leading)))
+        .animation(.easeInOut(duration: 0.2), value: value)
     }
 }
 

@@ -16,7 +16,17 @@ struct TaskRowView: View {
     @Binding var task: TaskInfo
     var last: Bool
 
-    @State var titleUnderline: Bool = false
+    @State private var titleUnderline: Bool = false
+    @State private var isHovering: Bool = false
+    
+    // 缓存计算结果
+    private var statusColor: Color {
+        statusTextColor(task.status)
+    }
+    
+    private var statusWeight: Font.Weight {
+        statusTextWeight(task.status)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -143,8 +153,8 @@ struct TaskRowView: View {
                         Spacer()
 
                         Text(task.statusText())
-                            .font(.system(size: 12, weight: statusTextWeight(task.status)))
-                            .foregroundStyle(statusTextColor(task.status))
+                            .font(.system(size: 12, weight: statusWeight))
+                            .foregroundStyle(statusColor)
                     }
                     .frame(height: 16)
                     .padding(.trailing, 2)

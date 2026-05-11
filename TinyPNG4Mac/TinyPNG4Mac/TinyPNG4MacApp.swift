@@ -21,7 +21,7 @@ struct TinyPNG4MacApp: App {
     @State var lastTaskCount = 0
 
     var body: some Scene {
-        Window("Tiny Image", id: "main") {
+        Window("TinyPNG", id: "main") {
             MainContentView(vm: vm)
                 .frame(
                     minWidth: appContext.minSize.width,
@@ -56,7 +56,7 @@ struct TinyPNG4MacApp: App {
         }
 
         // Note the id "about" here
-        Window("About Tiny Image", id: "about") {
+        Window("About TinyPNG", id: "about") {
             AboutView()
         }
         .windowResizability(.contentMinSize)

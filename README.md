@@ -1,6 +1,6 @@
-# Tiny Image
+# TinyPNG
 
->  The App's name is renamed to Image Image for property sake, since previous name contains TinyPNG and macOS.
+>  The App's name is TinyPNG for macOS.
 
 ![preview](./preview/banner.png)
 
@@ -17,7 +17,7 @@ TinyPNG for macOS is a 3rd-party client of [TinyPNG](https://tinypng.com). With 
 > Version 2.0.0+ supports macOS 13 Ventura and later. For lower version systems, please use the previous version.
 
 1. Fix issue #65: task error when drag images to dock icon when App closed.
-2. Disable SandBox mode. Now Tiny Image can automatically create output folder if it's not exits.
+2. Disable SandBox mode. Now TinyPNG can automatically create output folder if it's not exits.
 3. Show current save mode (Overwrite Mode / Save As Mode) in Main window.
 4. Add output folder icon to Main window which supports click to open.
 5. Add frequency used function entries to task row.

@@ -7,7 +7,7 @@
 
 import Foundation
 
-class AppConfig {
+class AppConfig: ObservableObject {
     static let key_apiKey = "apikey"
     static let key_preserveCopyright = "preserveCopyright"
     static let key_preserveCreation = "preserveCreation"
@@ -33,15 +33,19 @@ class AppConfig {
         saveModeNameSaveAs,
     ]
 
-    private(set) var apiKey: String = ""
-    private(set) var concurrentTaskCount: Int = 3
-    private(set) var saveMode: String = saveModeNameOverwrite
-    private(set) var outputDirectoryUrl: URL?
-    private(set) var preserveCopyright: Bool = false
-    private(set) var preserveCreation: Bool = false
-    private(set) var preserveLocation: Bool = false
+    @Published private(set) var apiKey: String = ""
+    @Published private(set) var concurrentTaskCount: Int = 3
+    @Published private(set) var saveMode: String = saveModeNameOverwrite
+    @Published private(set) var outputDirectoryUrl: URL?
+    @Published private(set) var preserveCopyright: Bool = false
+    @Published private(set) var preserveCreation: Bool = false
+    @Published private(set) var preserveLocation: Bool = false
 
     private var hasMigrated = false
+    
+    // 缓存计算结果
+    private var _isOverwriteMode: Bool?
+    private var _isSaveAsMode: Bool?
 
     init() {
         migrateDeprecatedKeys()

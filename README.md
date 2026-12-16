@@ -1,6 +1,6 @@
-# Tiny Image
+# TinyPNG
 
->  The App's name is renamed to Image Image for property sake, since previous name contains TinyPNG and macOS.
+>  The App's name is TinyPNG for macOS.
 
 ![preview](./preview/banner.png)
 
@@ -16,6 +16,11 @@ TinyPNG for macOS is a 3rd-party client of [TinyPNG](https://tinypng.com). With 
 
 1. Support format converting. Convert image to specific format or automatically pick the smallest one in supported format list (PNG, JPEG, AVIF, WEBP).
 2. Add cache for number of image compressed.
+3. Fix issue #65: task error when drag images to dock icon when App closed.
+4. Disable SandBox mode. Now TinyPNG can automatically create output folder if it's not exits.
+5. Show current save mode (Overwrite Mode / Save As Mode) in Main window.
+6. Add output folder icon to Main window which supports click to open.
+7. Add frequency used function entries to task row.
 
 [Change Log](./CHANGE_LOG.md)
 

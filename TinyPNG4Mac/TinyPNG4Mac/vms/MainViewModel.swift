@@ -17,25 +17,17 @@ class MainViewModel: ObservableObject, TPClientCallback {
     @Published var showQuitWithRunningTasksAlert: Bool = false
     @Published var targetConvertType: ImageType? = nil
     @Published private(set) var convertTypeName: String = ""
-    
+
+    // 缓存计算结果以提高性能
+    @Published private(set) var totalOriginSize: UInt64 = 0
+    @Published private(set) var totalFinalSize: UInt64 = 0
+    @Published private(set) var completedTaskCount: Int = 0
+    @Published private(set) var failedTaskCount: Int = 0
+
+    // 使用队列来优化任务更新
+    private let taskUpdateQueue = DispatchQueue(label: "taskUpdate", qos: .userInitiated)
+    private var needsStatisticsUpdate = false
     private var cancellables = Set<AnyCancellable>()
-
-    var totalOriginSize: UInt64 {
-        tasks.reduce(0) { partialResult, task in
-            partialResult + (task.originSize ?? 0)
-        }
-    }
-
-    var totalFinalSize: UInt64 {
-        tasks.filter { $0.status == .completed }
-            .reduce(0) { partialResult, task in
-                partialResult + (task.finalSize ?? 0)
-            }
-    }
-
-    var completedTaskCount: Int {
-        tasks.count { $0.status == .completed }
-    }
 
     init() {
         TPClient.shared.callback = self
@@ -77,8 +69,36 @@ class MainViewModel: ObservableObject, TPClientCallback {
             .assign(to: &$convertTypeName)
     }
 
-    var failedTaskCount: Int {
-        tasks.count { $0.status == .failed }
+    // 优化统计计算
+    private func updateStatistics() {
+        guard needsStatisticsUpdate else { return }
+        needsStatisticsUpdate = false
+        
+        var newTotalOriginSize: UInt64 = 0
+        var newTotalFinalSize: UInt64 = 0
+        var newCompletedCount = 0
+        var newFailedCount = 0
+        
+        for task in tasks {
+            newTotalOriginSize += task.originSize ?? 0
+            
+            switch task.status {
+            case .completed:
+                newCompletedCount += 1
+                newTotalFinalSize += task.finalSize ?? 0
+            case .failed:
+                newFailedCount += 1
+            default:
+                break
+            }
+        }
+        
+        DispatchQueue.main.async {
+            self.totalOriginSize = newTotalOriginSize
+            self.totalFinalSize = newTotalFinalSize
+            self.completedTaskCount = newCompletedCount
+            self.failedTaskCount = newFailedCount
+        }
     }
 
     func createTasks(imageURLs: [URL: URL]) {
@@ -304,6 +324,8 @@ class MainViewModel: ObservableObject, TPClientCallback {
     private func appendTask(task: TaskInfo) {
         DispatchQueue.main.async {
             self.tasks.append(task)
+            self.needsStatisticsUpdate = true
+            self.updateStatistics()
         }
     }
 
@@ -360,6 +382,8 @@ class MainViewModel: ObservableObject, TPClientCallback {
         if let index = tasks.firstIndex(where: { item in item.id == task.id }) {
             tasks[index] = task
             sortTasksInPlace(&tasks)
+            needsStatisticsUpdate = true
+            updateStatistics()
         }
     }
 

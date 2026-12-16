@@ -30,56 +30,33 @@ struct MainContentView: View {
         ZStack {
             DropFileView(dropResult: $dropResult)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color("mainViewBackground"))
+                .background(WindowGlassBackground().allowsHitTesting(false))
 
             VStack(spacing: 0) {
-                Text("Tiny Image")
+                Text("TinyPNG")
                     .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(Color("textMainTitle"))
+                    .foregroundStyle(Color.primary)
                     .frame(height: 28)
 
                 if vm.tasks.isEmpty {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(style: StrokeStyle(
-                                lineWidth: 2,
-                                dash: [6, 3]
-                            ))
-                            .foregroundColor(Color.white.opacity(0.1))
-                            .padding()
-
-                        VStack(spacing: 12) {
-                            Image(systemName: "photo.on.rectangle.angled")
-                                .resizable()
-                                .scaledToFit()
-                                .foregroundStyle(Color("textCaption"))
-                                .frame(width: 60, height: 60)
-                                .padding(.bottom, 12)
-
-                            Text("Drop images or folders here!")
-                                .font(.system(size: 15, weight: .bold))
-                                .foregroundStyle(Color("textBody"))
-
-                            Text("Supports WebP, PNG, and JPEG images.")
-                                .font(.system(size: 10))
-                                .foregroundStyle(Color("textSecondary"))
-                        }
-                    }
-                    .frame(idealWidth: 360, maxWidth: .infinity, idealHeight: 360, maxHeight: .infinity)
+                    EmptyStateView()
+                        .frame(idealWidth: 360, maxWidth: .infinity, idealHeight: 360, maxHeight: .infinity)
+                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                        .animation(.easeInOut(duration: 0.4), value: vm.tasks.isEmpty)
                 } else {
-                    List {
-                        ForEach(vm.tasks.indices, id: \.self) { index in
-                            TaskRowView(vm: vm, task: $vm.tasks[index], last: index == vm.tasks.count - 1)
-                                .listRowBackground(Color.clear)
-                                .listRowSeparator(.hidden)
-                                .listRowInsets(EdgeInsets())
+                    ScrollView {
+                        LazyVStack(spacing: 0) {
+                            ForEach(vm.tasks.indices, id: \.self) { index in
+                                TaskRowView(vm: vm, task: $vm.tasks[index], last: index == vm.tasks.count - 1)
+                                    .transition(.asymmetric(
+                                        insertion: .scale(scale: 0.8).combined(with: .opacity),
+                                        removal: .scale(scale: 0.8).combined(with: .opacity)
+                                    ))
+                            }
                         }
+                        .animation(.easeInOut(duration: 0.3), value: vm.tasks.count)
                     }
-                    .clipped()
                     .frame(maxWidth: appContext.maxSize.width)
-                    .scrollContentBackground(.hidden)
-                    .listStyle(PlainListStyle())
-                    .environment(\.defaultMinListRowHeight, 0)
                 }
 
                 HorizontalDivider()
@@ -90,7 +67,7 @@ struct MainContentView: View {
                 HStack(spacing: 2) {
                     Text("Convert Images to:")
                         .font(.system(size: 12))
-                        .foregroundStyle(Color("textCaption"))
+                        .foregroundStyle(Color.secondary)
 
                     Menu {
                         Button {
@@ -125,14 +102,14 @@ struct MainContentView: View {
                     } label: {
                         Text(vm.convertTypeName)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color("textSecondary"))
+                            .foregroundStyle(Color.secondary)
                             .frame(minWidth: 20)
                     }
                     .padding(vertical: 2, horizontal: 4)
                     .background {
                         if hoverConvertTypeMenu {
                             RoundedRectangle(cornerRadius: 4)
-                                .fill(Color.white.opacity(0.15))
+                                .fill(Color.primary.opacity(0.08))
                         } else {
                             Color.clear
                         }
@@ -142,13 +119,14 @@ struct MainContentView: View {
                     }
                     .menuStyle(.borderlessButton)
                     .menuIndicator(.hidden)
-                    .tint(Color("textSecondary"))
+                    .tint(Color.secondary)
                     .fixedSize(horizontal: true, vertical: false)
+                    .appGlass(interactive: true)
 
                     if vm.targetConvertType == .auto {
                         Image(systemName: "info.circle.fill")
                             .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(Color("textSecondary"))
+                            .foregroundStyle(Color.secondary)
                             .background {
                                 GeometryReader { proxy in
                                     Color.clear
@@ -174,27 +152,46 @@ struct MainContentView: View {
                     .padding(.top, 2)
 
                 HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        KeyValueLabel(key: "Total:", value: "\(vm.tasks.count) tasks, \(vm.totalOriginSize.formatBytes())")
-
-                        KeyValueLabel(key: "Completed:", value: "\(vm.completedTaskCount) tasks, \(vm.totalFinalSize.formatBytes())")
+                    VStack(alignment: .leading, spacing: 4) {
+                        StatisticsRow(
+                            icon: "doc.text.fill",
+                            label: "全部:",
+                            value: "\(vm.tasks.count) 任务, \(vm.totalOriginSize.formatBytes())",
+                            color: Color.secondary
+                        )
+                        
+                        StatisticsRow(
+                            icon: "checkmark.circle.fill",
+                            label: "已完成:",
+                            value: "\(vm.completedTaskCount) 任务, \(vm.totalFinalSize.formatBytes())",
+                            color: Color(nsColor: .systemGreen)
+                        )
+                        
+                        if vm.failedTaskCount > 0 {
+                            StatisticsRow(
+                                icon: "xmark.circle.fill",
+                                label: "失败:",
+                                value: "\(vm.failedTaskCount) 任务",
+                                color: Color(nsColor: .systemRed)
+                            )
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                     HStack(spacing: 2) {
                         Text("Save Mode:")
                             .font(.system(size: 12))
-                            .foregroundStyle(Color("textCaption"))
+                            .foregroundStyle(Color.secondary)
 
                         settingButton(useButtonStyle: false) {
                             Text(LocalizedStringKey(saveMode))
                                 .font(.system(size: 12))
-                                .foregroundStyle(Color("textSecondary"))
+                                .foregroundStyle(Color.secondary)
                                 .padding(vertical: 2, horizontal: 4)
                                 .background {
                                     if hoverSaveModeButton {
                                         RoundedRectangle(cornerRadius: 4)
-                                            .fill(Color.white.opacity(0.15))
+                                            .fill(Color.primary.opacity(0.08))
                                     } else {
                                         Color.clear
                                     }
@@ -203,6 +200,7 @@ struct MainContentView: View {
                                     hoverSaveModeButton = hover
                                 }
                         }
+                        .appGlass(interactive: true)
                     }
                 }
                 .padding(EdgeInsets(top: 8, leading: 12, bottom: 0, trailing: 12))
@@ -211,7 +209,7 @@ struct MainContentView: View {
                     let usedQuota = vm.monthlyUsedQuota >= 0 ? String(vm.monthlyUsedQuota) : "--"
                     Text("Images compressed this month: \(usedQuota)")
                         .font(.system(size: 12))
-                        .foregroundStyle(Color("textSecondary"))
+                        .foregroundStyle(Color.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
                     if saveMode == AppConfig.saveModeNameSaveAs {
@@ -228,10 +226,11 @@ struct MainContentView: View {
                         } label: {
                             Image(systemName: "folder.circle.fill")
                                 .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(Color("textSecondary"))
+                                .foregroundStyle(Color.secondary)
                                 .frame(width: 20, height: 20)
                         }
                         .buttonStyle(PlainButtonStyle())
+                        .appGlass(interactive: true)
                         .background {
                             GeometryReader { proxy in
                                 Color.clear
@@ -417,7 +416,8 @@ struct MainContentView: View {
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .frame(width: 20, height: 20)
-        .tint(Color("textSecondary"))
+        .tint(Color.secondary)
+        .appGlass(interactive: true)
     }
 
     private func outputDirExist() -> Bool {
@@ -472,11 +472,69 @@ struct KeyValueLabel: View {
         HStack(spacing: 2) {
             Text(key)
                 .font(.system(size: 12))
-                .foregroundStyle(Color("textCaption"))
+                .foregroundStyle(Color.secondary)
 
             Text(value)
                 .font(.system(size: 12))
-                .foregroundStyle(Color("textSecondary"))
+                .foregroundStyle(Color.secondary)
+        }
+    }
+}
+
+struct StatisticsRow: View {
+    let icon: String
+    let label: String
+    let value: String
+    let color: Color
+    
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(color)
+                .frame(width: 12)
+            
+            Text(label)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Color.secondary)
+            
+            Text(value)
+                .font(.system(size: 12))
+                .foregroundStyle(Color.secondary)
+                .lineLimit(1)
+        }
+        .transition(.opacity.combined(with: .move(edge: .leading)))
+        .animation(.easeInOut(duration: 0.2), value: value)
+    }
+}
+
+struct WindowGlassBackground: NSViewRepresentable {
+    func makeNSView(context: Context) -> WindowGlassView {
+        let view = WindowGlassView()
+        view.material = .underWindowBackground
+        view.blendingMode = .behindWindow
+        view.state = .followsWindowActiveState
+        return view
+    }
+
+    func updateNSView(_ view: WindowGlassView, context: Context) {}
+}
+
+final class WindowGlassView: NSVisualEffectView {
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        window?.isOpaque = false
+        window?.backgroundColor = .clear
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func appGlass(interactive: Bool = false) -> some View {
+        if #available(macOS 26.0, *) {
+            glassEffect(.regular.interactive(interactive), in: RoundedRectangle(cornerRadius: 8))
+        } else {
+            background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
         }
     }
 }

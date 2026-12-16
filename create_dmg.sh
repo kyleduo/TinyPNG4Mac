@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # 设置变量
-DMG_NAME="Tiny-Image-Installer.dmg"
-VOLUME_NAME="Tiny Image Installer"
+DMG_NAME="TinyPNG-Installer.dmg"
+VOLUME_NAME="TinyPNG Installer"
 BACKGROUND_IMAGE="images/dmg_background.png"
 APP_PATH="dmg_source/"
-ICON_NAME="Tiny Image.app"
+ICON_NAME="TinyPNG.app"
 
 # 检查是否安装了 create-dmg
 if ! command -v create-dmg &> /dev/null; then

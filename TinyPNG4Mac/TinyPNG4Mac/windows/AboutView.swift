@@ -15,8 +15,10 @@ struct AboutView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 80, height: 80)
+                    .padding(12)
+                    .appGlass()
 
-                paragraph(text: "\"Tiny Image\" (TinyPNG4Mac) is a 3rd-party client for [TinyPNG](https://tinypng.com).")
+                paragraph(text: "\"TinyPNG\" (TinyPNG4Mac) is a 3rd-party client for [TinyPNG](https://tinypng.com).")
                     .padding(.top, 16)
 
                 paragraph(text: "TinyPNG holds the final right of interpretation regarding the image compression functionality and results.")
@@ -26,9 +28,9 @@ struct AboutView: View {
             }
             .frame(maxHeight: .infinity)
 
-            Text("Made by [@kyleduo](https://github.com/kyleduo)  ❤︎  Open-sourced on [Github](https://github.com/kyleduo/TinyPNG4Mac)")
+            Text("Open-sourced on [Github](https://github.com/dlzfly/TinyPNG4Mac)")
                 .font(.system(size: 12))
-                .foregroundStyle(Color("textSecondaryAbout"))
+                .foregroundStyle(Color.secondary)
                 .padding(.bottom, 12)
         }
         .padding(24)
@@ -38,7 +40,7 @@ struct AboutView: View {
     func paragraph(text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.system(size: 13))
-            .foregroundStyle(Color("textBodyAbout"))
+            .foregroundStyle(Color.primary)
             .multilineTextAlignment(.center)
     }
 }

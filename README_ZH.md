@@ -1,6 +1,6 @@
-# Tiny Image
+# TinyPNG
 
-> 出于知识产权角度考虑，应用名修改为 Tiny Image，因为原名包含 TinyPNG 和 macOS。
+> macOS 平台的 TinyPNG 客户端应用。
 
 ![preview](./preview/banner.png)
 
@@ -16,6 +16,11 @@ TinyPNG for macOS 是 [TinyPNG](https://tinypng.com) 的第三方客户端，使
 
 1. 支持格式转换。转换图片到指定格式或者自动从支持的格式中选择体积最小的（支持 PNG，JPEG，AVIF，WEBP）
 2. 支持缓存压缩图片数量。
+3. 修复 issue #65：当应用关闭时，将图片拖到 Dock 图标导致任务错误的问题。
+4. 禁用 SandBox 模式。现在 TinyPNG 可以在输出文件夹不存在时自动创建文件夹。
+5. 在主窗口显示当前的保存模式（覆写模式 / 另存为模式）。
+6. 在主窗口新增输出文件夹图标，支持点击打开文件夹。
+7. 在任务列表添加常用功能入口。
 
 [更新日志](./CHANGE_LOG_ZH.md)
 

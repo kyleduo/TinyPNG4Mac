@@ -205,6 +205,7 @@ class TPClient {
 
                     try targetUrl.ensureDirectoryExists()
                     try downloadedUrl.moveFileTo(targetUrl)
+                    task.outputUrl = targetUrl
                     if let filePermission = task.filePermission {
                         targetUrl.setPosixPermissions(filePermission)
                     }

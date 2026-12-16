@@ -8,9 +8,24 @@
 import SwiftData
 import SwiftUI
 
+enum AppAppearance: String {
+    case system, light, dark
+
+    static let storageKey = "appearanceMode"
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+}
+
 @main
 struct TinyPNG4MacApp: App {
     @Environment(\.openWindow) private var openWindow
+    @AppStorage(AppAppearance.storageKey) private var appearance: AppAppearance = .system
 
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelgate
     @StateObject var appContext = AppContext.shared
@@ -23,6 +38,7 @@ struct TinyPNG4MacApp: App {
     var body: some Scene {
         Window("TinyPNG", id: "main") {
             MainContentView(vm: vm)
+                .preferredColorScheme(appearance.colorScheme)
                 .frame(
                     minWidth: appContext.minSize.width,
                     idealWidth: appContext.minSize.width,
@@ -60,11 +76,13 @@ struct TinyPNG4MacApp: App {
         // Note the id "about" here
         Window("About TinyPNG", id: "about") {
             AboutView()
+                .preferredColorScheme(appearance.colorScheme)
         }
         .windowResizability(.contentMinSize)
 
         Settings {
             SettingsView()
+                .preferredColorScheme(appearance.colorScheme)
         }
     }
 

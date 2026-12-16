@@ -49,7 +49,7 @@ struct TaskRowView: View {
                         HStack {
                             Text(task.originUrl.shortPath())
                                 .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(Color("textBody"))
+                                .foregroundStyle(Color.primary)
                                 .underline(titleUnderline)
                                 .lineLimit(1)
                                 .truncationMode(.head)
@@ -113,23 +113,23 @@ struct TaskRowView: View {
                             .menuStyle(.borderlessButton)
                             .menuIndicator(.hidden)
                             .frame(width: 20, height: 20)
-                            .tint(Color("textSecondary"))
+                            .tint(Color.secondary)
                         }
 
                         // File size
                         HStack(alignment: .center, spacing: 4) {
                             Text(task.originSize?.formatBytes() ?? "NaN")
-                                .font(.system(size: 10, weight: .light))
-                                .foregroundStyle(Color("textCaption"))
+                                .font(.system(size: 11))
+                                .foregroundStyle(Color.secondary)
 
                             if let finalSize = task.finalSize, task.status == .completed {
                                 Image(systemName: "arrow.forward")
                                     .font(.system(size: 10, weight: .light))
-                                    .foregroundStyle(Color.white.opacity(0.3))
+                                    .foregroundStyle(Color.secondary)
 
                                 Text(finalSize.formatBytes())
                                     .font(.system(size: 10, weight: .regular))
-                                    .foregroundStyle(Color("textSecondary"))
+                                    .foregroundStyle(Color.secondary)
 
                                 if let outputType = task.outputType {
                                     Spacer()
@@ -151,7 +151,7 @@ struct TaskRowView: View {
                             } label: {
                                 Image(systemName: "folder.circle.fill")
                                     .font(.system(size: 13, weight: .medium))
-                                    .foregroundColor(Color("textSecondary"))
+                                    .foregroundColor(Color.secondary)
                             }
                             .buttonStyle(BorderlessButtonStyle())
                             .help("Reveal Compressed Image in Finder")
@@ -180,7 +180,7 @@ struct TaskRowView: View {
                     let errorText = "Error: \(task.error?.displayText() ?? "unknown")"
                     Text(errorText)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color("textSecondary"))
+                        .foregroundStyle(Color.secondary)
                         .lineLimit(4)
                         .multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -190,7 +190,7 @@ struct TaskRowView: View {
                     } label: {
                         Image(systemName: "arrow.counterclockwise.circle.fill")
                             .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(Color("textSecondary"))
+                            .foregroundStyle(Color.secondary)
                             .frame(width: 20, height: 20)
                     }
                     .buttonStyle(BorderlessButtonStyle())
@@ -203,14 +203,13 @@ struct TaskRowView: View {
             }
         }
         .background(
-            RoundedRectangle(cornerRadius: 8)
-                .fill(Color("taskRowBackground"))
+            RoundedRectangle(cornerRadius: 10)
+                .fill(.regularMaterial)
                 .overlay {
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(Color("taskRowStroke"), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(Color.primary.opacity(0.08), lineWidth: 1)
                 }
         )
-        .shadow(color: Color("taskRowShadow"), radius: 4, x: 0, y: 2)
         .padding(.leading, 4)
         .padding(.trailing, 4)
         .padding(.top, 4)
@@ -219,14 +218,12 @@ struct TaskRowView: View {
 
     func statusTextColor(_ status: TaskStatus) -> Color {
         switch status {
-        case .failed:
-            Color("textRed")
+        case .failed, .completed:
+            Color.primary
         case .cancelled:
-            Color("textCaption")
-        case .completed:
-            Color("textGreen")
+            Color.secondary
         default:
-            Color("textSecondary")
+            Color.secondary
         }
     }
 
@@ -247,11 +244,11 @@ struct TypeConvertTag: View {
         HStack(spacing: 4) {
             Image(systemName: "repeat")
                 .font(.system(size: 10, weight: .medium))
-                .foregroundColor(Color("textSecondary"))
+                .foregroundColor(Color.secondary)
 
             Text(type)
                 .font(.system(size: 10, weight: .regular))
-                .foregroundStyle(Color("textSecondary"))
+                .foregroundStyle(Color.secondary)
         }
         .padding(.horizontal, 4)
         .padding(.vertical, 2)
@@ -259,7 +256,7 @@ struct TypeConvertTag: View {
             Color.clear
                 .overlay(
                     Capsule()
-                        .stroke(Color("taskRowStroke"), lineWidth: 1)
+                        .stroke(Color.primary.opacity(0.15), lineWidth: 1)
                 )
         )
     }

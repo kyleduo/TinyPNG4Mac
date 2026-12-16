@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @AppStorage(AppAppearance.storageKey) private var appearance: AppAppearance = .system
     @AppStorage(AppConfig.key_apiKey) var apiKey: String = ""
 
     @AppStorage(AppConfig.key_preserveCopyright) var preserveCopyright: Bool = false
@@ -39,6 +40,16 @@ struct SettingsView: View {
                 VStack(alignment: .leading) {
                     Text("TinyPNG")
                         .font(.system(size: 13, weight: .bold))
+
+                    SettingsItem(title: "Appearance:", desc: nil) {
+                        Picker("Appearance", selection: $appearance) {
+                            Text("Follow System").tag(AppAppearance.system)
+                            Text("Light").tag(AppAppearance.light)
+                            Text("Dark").tag(AppAppearance.dark)
+                        }
+                        .labelsHidden()
+                        .frame(maxWidth: 160)
+                    }
 
                     SettingsItem(title: "API key:", desc: "Visit [https://tinypng.com/developers](https://tinypng.com/developers) to request an API key.") {
                         TextField("", text: $apiKey)
@@ -119,18 +130,11 @@ struct SettingsView: View {
                 }
             }
             .scrollDisabled(true)
-            .background {
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Color("settingViewBackground"))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 8)
-                            .stroke(Color("settingViewBackgroundBorder"), lineWidth: 1)
-                    }
-            }
         }
         .padding(16)
         // Set the size of window.
         .frame(width: contentSize.width + 32, height: contentSize.height + 32)
+        .background(WindowGlassBackground().ignoresSafeArea().allowsHitTesting(false))
         .onChange(of: saveMode) { newValue in
             if newValue == AppConfig.saveModeNameSaveAs && outputDirectory.isEmpty {
                 saveMode = AppConfig.saveModeNameOverwrite
